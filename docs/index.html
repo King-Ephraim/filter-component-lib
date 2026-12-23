@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>filter-component-lib — Filtrage dynamique pour Jakarta Faces</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="container header-inner">
+                <a href="#top" class="brand">
+                    <span class="brand-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                        </svg>
+                    </span>
+                    <span class="brand-name">Filter</span>
+                </a>
+
+                <div class="header-right">
+                    <nav class="nav-links" aria-label="Navigation principale">
+                        <a href="#demo">Démo</a>
+                        <a href="#installation">Installation</a>
+                        <a href="#integration">Intégration</a>
+                        <a href="#reference">API</a>
+                        <a href="#prerequis">Prérequis</a>
+                    </nav>
+                    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Activer le mode sombre" aria-pressed="false">
+                        <span class="theme-icon" aria-hidden="true"></span>
+                        <span class="theme-label">Sombre</span>
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+        <main id="top">
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-badges">
+                        <span class="pill pill-version">v1.0.0</span>
+                        <a href="https://jitpack.io/#King-Ephraim/filter-component-lib" target="_blank" rel="noopener noreferrer">
+                            <img src="https://jitpack.io/v/King-Ephraim/filter-component-lib.svg" alt="Statut JitPack">
+                        </a>
+                        <span class="pill pill-stack">Jakarta EE 10+ · Java 17+</span>
+                    </div>
+                    <h1>Filtrage dynamique prêt à l'emploi pour Jakarta Faces</h1>
+                    <p class="hero-lead">
+                        Composant composite <code>&lt;e:filter&gt;</code>, API fluide <code>FilterableFields</code>
+                        et moteur <code>FilterService</code>. 100 % autonome, sans Tailwind ni dépendance CDN.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#installation">Installer via Maven</a>
+                        <a class="btn btn-secondary" href="https://github.com/King-Ephraim/filter-component-lib" target="_blank" rel="noopener noreferrer">Voir sur GitHub</a>
+                        <a class="btn btn-secondary" href="https://github.com/King-Ephraim/filter-component-lib/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Télécharger le .jar</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="demo" class="section">
+                <div class="container">
+                    <div class="section-head">
+                        <h2>Aperçu interactif</h2>
+                        <p>Simulation côté navigateur du rendu et du comportement de <code>&lt;e:filter&gt;</code> (en production, l'évaluation s'exécute côté serveur avec Jakarta Faces).</p>
+                    </div>
+
+                    <div class="filter-card">
+                        <div class="filter-card-header">
+                            <strong>Filtre avancé</strong>
+                            <span id="simCount" class="sim-count"></span>
+                        </div>
+
+                        <div id="simRows" class="filter-rows"></div>
+
+                        <div class="filter-add-row">
+                            <label for="simFieldSelect" class="filter-add-label">+ Ajouter un filtre</label>
+                            <select id="simFieldSelect" class="filter-control">
+                                <option value="">-- Choisir un champ --</option>
+                                <option value="marque">Marque (Texte)</option>
+                                <option value="prix">Prix (Nombre)</option>
+                                <option value="stock">Stock (Nombre)</option>
+                                <option value="disponible">Disponible (Booléen)</option>
+                                <option value="dateCreation">Date de création (Date)</option>
+                                <option value="statut">Statut (Enum)</option>
+                                <option value="categorie">Catégorie (Liste)</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-card-footer">
+                            <button type="button" id="simReset" class="btn btn-ghost">Réinitialiser</button>
+                            <button type="button" id="simApply" class="btn btn-primary">Appliquer</button>
+                        </div>
+                    </div>
+
+                    <div class="table-card">
+                        <table class="demo-table">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Marque</th>
+                                    <th>Prix</th>
+                                    <th>Stock</th>
+                                    <th>Disponible</th>
+                                    <th>Date de création</th>
+                                    <th>Statut</th>
+                                    <th>Catégorie</th>
+                                </tr>
+                            </thead>
+                            <tbody id="simTableBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="caption">Le tableau ci-dessus illustre un projet consommateur de démonstration — <code>&lt;e:filter&gt;</code> génère uniquement le panneau de filtres.</p>
+                </div>
+            </section>
+
+            <section id="installation" class="section section-alt">
+                <div class="container">
+                    <div class="section-head">
+                        <h2>Installation</h2>
+                        <p>Deux façons d'ajouter la bibliothèque à votre projet Jakarta EE 10+.</p>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3>Option 1 — Maven via JitPack</h3>
+                            <p class="muted">Ajoutez le dépôt et la dépendance dans votre <code>pom.xml</code> :</p>
+                            <div class="code-block">
+                                <button type="button" class="copy-btn">Copier</button>
+                                <pre><code>&lt;repositories&gt;
+    &lt;repository&gt;
+        &lt;id&gt;jitpack.io&lt;/id&gt;
+        &lt;url&gt;https://jitpack.io&lt;/url&gt;
+    &lt;/repository&gt;
+&lt;/repositories&gt;
+
+&lt;dependencies&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;com.github.King-Ephraim&lt;/groupId&gt;
+        &lt;artifactId&gt;filter-component-lib&lt;/artifactId&gt;
+        &lt;version&gt;v1.0.0&lt;/version&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Option 2 — Téléchargement direct</h3>
+                            <p class="muted">Pour un projet sans JitPack ou hors connexion :</p>
+                            <ol class="steps-list">
+                                <li>Téléchargez <strong><code>filter-component-lib-1.0.0.jar</code></strong> depuis la page Releases.</li>
+                                <li>Ajoutez le fichier dans <code>WEB-INF/lib</code> (ou dans les bibliothèques de votre projet).</li>
+                                <li>Le convertisseur <code>OperationConverter</code> et les ressources CSS/JS embarqués sont détectés automatiquement.</li>
+                            </ol>
+                            <a class="btn btn-secondary" href="https://github.com/King-Ephraim/filter-component-lib/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Ouvrir la Release v1.0.0</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="integration" class="section">
+                <div class="container">
+                    <div class="section-head">
+                        <h2>Intégration en 3 étapes</h2>
+                        <p>Déclarez vos champs, branchez votre source de données et placez <code>&lt;e:filter&gt;</code> dans un formulaire.</p>
+                    </div>
+
+                    <div class="card stack-gap">
+                        <h3>1. Déclarer les champs filtrables</h3>
+                        <div class="code-block">
+                            <button type="button" class="copy-btn">Copier</button>
+                            <pre><code>this.champsDisponibles = FilterableFields.nouveau()
+        .text("marque", "Marque", OperatorNotEqual.getINSTANCE())
+        .number("prix", "Prix")
+        .bool("disponible", "Disponible")
+        .date("dateCreation", "Date de création",
+                OperatorBetween.getINSTANCE(),
+                LocalDate.of(2025, 1, 1), LocalDate.of(2025, 12, 31))
+        .enumeration("statut", "Statut", StatutProduit.class)
+        .radio("categorie", "Catégorie", categories, "nom", "id")
+        .getFields();</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="card stack-gap">
+                        <h3>2. Brancher sa source dans un bean <code>@ViewScoped</code></h3>
+                        <div class="code-block">
+                            <button type="button" class="copy-btn">Copier</button>
+                            <pre><code>@Named("filterBean")
+@ViewScoped
+public class FilterBean implements Serializable {
+
+    private List&lt;FilterableField&gt; champsDisponibles;
+    private List&lt;FilterLine&gt; lignesFiltres;
+    private List&lt;Produit&gt; produitsAffiches;
+
+    private transient ProduitService produitService;
+    private transient FilterService&lt;Produit&gt; filterService;
+
+    @PostConstruct
+    public void init() {
+        this.produitService = ProduitService.getINSTANCE();
+        this.filterService = new FilterService&lt;&gt;();
+        this.champsDisponibles = /* étape 1 */;
+        this.lignesFiltres = new ArrayList&lt;&gt;();
+        this.produitsAffiches = this.produitService.getProduits();
+    }
+
+    public void appliquerFiltre() {
+        if (this.produitService == null) {
+            this.produitService = ProduitService.getINSTANCE();
+        }
+        if (this.filterService == null) {
+            this.filterService = new FilterService&lt;&gt;();
+        }
+        // Passez toujours la source complète en 1er argument
+        this.produitsAffiches = this.filterService.filter(
+                this.produitService.getProduits(),
+                this.lignesFiltres
+        );
+    }
+
+    // Getters / Setters (setters sur champsDisponibles et lignesFiltres)
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>3. Utiliser <code>&lt;e:filter&gt;</code> dans la vue XHTML</h3>
+                        <div class="code-block">
+                            <button type="button" class="copy-btn">Copier</button>
+                            <pre><code>&lt;html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:e="jakarta.faces.composite/e"&gt;
+    &lt;h:head&gt;...&lt;/h:head&gt;
+    &lt;h:body&gt;
+        &lt;h:form id="formList"&gt;
+            &lt;e:filter fields="#{filterBean.champsDisponibles}"
+                      value="#{filterBean.lignesFiltres}"
+                      action="#{filterBean.appliquerFiltre()}" /&gt;
+
+            &lt;!-- Votre tableau lié à #{filterBean.produitsAffiches} --&gt;
+        &lt;/h:form&gt;
+    &lt;/h:body&gt;
+&lt;/html&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reference" class="section section-alt">
+                <div class="container">
+                    <div class="section-head">
+                        <h2>Référence API</h2>
+                        <p>Toutes les méthodes de <code>FilterableFields.nouveau()</code> et les opérateurs inclus.</p>
+                    </div>
+
+                    <div class="tabs" role="tablist">
+                        <button type="button" class="tab-btn active" data-tab="fields" role="tab" aria-selected="true">Champs (FilterableFields)</button>
+                        <button type="button" class="tab-btn" data-tab="operators" role="tab" aria-selected="false">Opérateurs</button>
+                        <button type="button" class="tab-btn" data-tab="attrs" role="tab" aria-selected="false">Attributs &lt;e:filter&gt;</button>
+                    </div>
+
+                    <div id="tab-fields" class="tab-panel active">
+                        <div class="table-card">
+                            <table class="ref-table fields-table">
+                                <thead>
+                                    <tr>
+                                        <th>Méthode</th>
+                                        <th>Surcharges disponibles</th>
+                                        <th>Valeur par défaut</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="method-cell">
+                                            <code class="method-name">.text(...)</code>
+                                            <span class="type-badge type-text">Texte</span>
+                                        </td>
+                                        <td>
+                                            <div class="sig-list">
+                                                <div class="sig-item"><span class="sig-tag">Base</span><code>(name, displayName)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Op</span><code>(..., defaultOp)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Défaut</span><code>(..., defaultOp, String defaultValue)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Ops</span><code>(..., defaultOp, String defaultValue, Operation... ops)</code></div>
+                                            </div>
+                                        </td>
+                                        <td class="default-cell"><code>String</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="method-cell">
+                                            <code class="method-name">.number(...)</code>
+                                            <span class="type-badge type-number">Nombre</span>
+                                        </td>
+                                        <td>
+                                            <div class="sig-list">
+                                                <div class="sig-item"><span class="sig-tag">Base</span><code>(name, displayName)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Op</span><code>(..., defaultOp)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Plage</span><code>(..., defaultOp, Double v1, Double v2)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Défaut/Ops</span><code>(..., defaultOp, Double val, Operation... ops)</code></div>
+                                            </div>
+                                        </td>
+                                        <td class="default-cell"><code>Double</code><span class="default-hint">2 pour plage</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="method-cell">
+                                            <code class="method-name">.date(...)</code>
+                                            <span class="type-badge type-date">Date</span>
+                                        </td>
+                                        <td>
+                                            <div class="sig-list">
+                                                <div class="sig-item"><span class="sig-tag">Base</span><code>(name, displayName)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Op</span><code>(..., defaultOp)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Plage</span><code>(..., defaultOp, LocalDate d1, LocalDate d2)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Défaut/Ops</span><code>(..., defaultOp, LocalDate d, Operation... ops)</code></div>
+                                            </div>
+                                        </td>
+                                        <td class="default-cell"><code>LocalDate</code><span class="default-hint">2 pour plage</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="method-cell">
+                                            <code class="method-name">.bool(...)</code>
+                                            <span class="type-badge type-bool">Booléen</span>
+                                        </td>
+                                        <td>
+                                            <div class="sig-list">
+                                                <div class="sig-item"><span class="sig-tag">Base</span><code>(name, displayName)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Op</span><code>(..., defaultOp)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Défaut</span><code>(..., defaultOp, Boolean defaultValue)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Ops</span><code>(..., defaultOp, Boolean defaultValue, Operation... ops)</code></div>
+                                            </div>
+                                        </td>
+                                        <td class="default-cell"><code>Boolean</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="method-cell">
+                                            <code class="method-name">.enumeration(...)</code>
+                                            <span class="type-badge type-enum">Enum</span>
+                                        </td>
+                                        <td>
+                                            <div class="sig-list">
+                                                <div class="sig-item"><span class="sig-tag">Base</span><code>(name, displayName, Class&lt;? extends Enum&lt;?&gt;&gt; enumClass)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Op</span><code>(..., defaultOp)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Défaut</span><code>(..., defaultOp, String defaultValue)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Ops</span><code>(..., defaultOp, String defaultValue, Operation... ops)</code></div>
+                                            </div>
+                                        </td>
+                                        <td class="default-cell"><code>String</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="method-cell">
+                                            <code class="method-name">.dropDown(...)</code>
+                                            <span class="type-badge type-choice">Choix unique</span>
+                                        </td>
+                                        <td>
+                                            <div class="sig-list">
+                                                <div class="sig-item"><span class="sig-tag">Base</span><code>(name, displayName, List&lt;T&gt; values, itemLabel, itemValue)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Op</span><code>(..., defaultOp)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Défaut</span><code>(..., defaultOp, T defaultValue)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Ops</span><code>(..., defaultOp, T defaultValue, Operation... ops)</code></div>
+                                            </div>
+                                        </td>
+                                        <td class="default-cell"><code>T</code><span class="default-hint">simple</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="method-cell">
+                                            <code class="method-name">.checkBox(...)</code>
+                                            <span class="type-badge type-multi">Multi-choix</span>
+                                        </td>
+                                        <td>
+                                            <div class="sig-list">
+                                                <div class="sig-item"><span class="sig-tag">Base</span><code>(name, displayName, List&lt;T&gt; values, itemLabel, itemValue)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Op</span><code>(..., defaultOp)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Défaut</span><code>(..., defaultOp, List&lt;T&gt; defaultValue)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Ops</span><code>(..., defaultOp, List&lt;T&gt; defaultValue, Operation... ops)</code></div>
+                                            </div>
+                                        </td>
+                                        <td class="default-cell"><code>List&lt;T&gt;</code><span class="default-hint">liste</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="method-cell">
+                                            <code class="method-name">.radio(...)</code>
+                                            <span class="type-badge type-choice">Choix unique</span>
+                                        </td>
+                                        <td>
+                                            <div class="sig-list">
+                                                <div class="sig-item"><span class="sig-tag">Base</span><code>(name, displayName, List&lt;T&gt; values, itemLabel, itemValue)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Op</span><code>(..., defaultOp)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Défaut</span><code>(..., defaultOp, T defaultValue)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Ops</span><code>(..., defaultOp, T defaultValue, Operation... ops)</code></div>
+                                            </div>
+                                        </td>
+                                        <td class="default-cell"><code>T</code><span class="default-hint">simple</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="method-cell">
+                                            <code class="method-name">.multiSelect(...)</code>
+                                            <span class="type-badge type-multi">Multi-choix</span>
+                                        </td>
+                                        <td>
+                                            <div class="sig-list">
+                                                <div class="sig-item"><span class="sig-tag">Base</span><code>(name, displayName, List&lt;T&gt; values, itemLabel, itemValue)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Op</span><code>(..., defaultOp)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Défaut</span><code>(..., defaultOp, List&lt;T&gt; defaultValue)</code></div>
+                                                <div class="sig-item"><span class="sig-tag">+ Ops</span><code>(..., defaultOp, List&lt;T&gt; defaultValue, Operation... ops)</code></div>
+                                            </div>
+                                        </td>
+                                        <td class="default-cell"><code>List&lt;T&gt;</code><span class="default-hint">liste</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="caption">
+                            Le paramètre <code>Operation... ops</code> restreint les opérateurs proposés à <code>defaultOp</code> suivi des opérateurs passés (validés et dédupliqués automatiquement).
+                        </p>
+                    </div>
+
+                    <div id="tab-operators" class="tab-panel">
+                        <div class="grid-2">
+                            <div class="card">
+                                <h3>Texte &amp; Égalité</h3>
+                                <ul class="op-list">
+                                    <li><code>OperatorEqual</code></li>
+                                    <li><code>OperatorNotEqual</code></li>
+                                    <li><code>OperatorContains</code></li>
+                                    <li><code>OperatorStartsWith</code></li>
+                                    <li><code>OperatorEndsWith</code></li>
+                                </ul>
+                            </div>
+                            <div class="card">
+                                <h3>Nombres &amp; Plages</h3>
+                                <ul class="op-list">
+                                    <li><code>OperatorGreaterThan</code></li>
+                                    <li><code>OperatorGreaterOrEqual</code></li>
+                                    <li><code>OperatorLessThan</code></li>
+                                    <li><code>OperatorLessOrEqual</code></li>
+                                    <li><code>OperatorBetween</code></li>
+                                </ul>
+                            </div>
+                            <div class="card">
+                                <h3>Dates &amp; Booléens</h3>
+                                <ul class="op-list">
+                                    <li><code>OperatorBefore</code></li>
+                                    <li><code>OperatorAfter</code></li>
+                                    <li><code>OperatorBetween</code></li>
+                                    <li><code>OperatorIsTrue</code></li>
+                                    <li><code>OperatorIsFalse</code></li>
+                                </ul>
+                            </div>
+                            <div class="card">
+                                <h3>Listes &amp; Sélections multiples</h3>
+                                <ul class="op-list">
+                                    <li><code>OperatorIn</code></li>
+                                    <li><code>OperatorNotIn</code></li>
+                                </ul>
+                                <p class="caption">Tous les opérateurs sont des singletons accessibles via <code>.getINSTANCE()</code> dans <code>com.artemis.filter.Operateurs</code>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-attrs" class="tab-panel">
+                        <div class="table-card">
+                            <table class="ref-table">
+                                <thead>
+                                    <tr>
+                                        <th>Attribut</th>
+                                        <th>Type</th>
+                                        <th>Rôle</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>fields</code></td>
+                                        <td><code>List&lt;FilterableField&gt;</code></td>
+                                        <td>Liste des champs proposés dans le sélecteur d'ajout.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>value</code></td>
+                                        <td><code>List&lt;FilterLine&gt;</code></td>
+                                        <td>Liste mutable des lignes de filtre actives.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>action</code></td>
+                                        <td><code>void action()</code></td>
+                                        <td>Méthode déclenchée au clic sur <strong>Appliquer</strong>.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="prerequis" class="section">
+                <div class="container">
+                    <div class="section-head">
+                        <h2>Prérequis &amp; points d'attention</h2>
+                    </div>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3>Environnement requis</h3>
+                            <ul class="check-list">
+                                <li><strong>Java 17+</strong> et <strong>Jakarta EE 10+</strong> (testé sur Payara Server 6).</li>
+                                <li><code>WEB-INF/beans.xml</code> avec <code>bean-discovery-mode="annotated"</code>.</li>
+                                <li><code>FacesServlet</code> mappé sur <code>*.xhtml</code> dans <code>WEB-INF/web.xml</code>.</li>
+                                <li>Page hôte utilisant <code>&lt;h:head&gt;</code> et <code>&lt;h:body&gt;</code> pour l'injection CSS/JS.</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Bonnes pratiques d'intégration</h3>
+                            <ul class="check-list">
+                                <li>Faites correspondre exactement <code>name</code>, <code>itemLabel</code> et <code>itemValue</code> aux getters Java (lecture par <code>PropertyDescriptor</code>).</li>
+                                <li>Implémentez <code>Serializable</code>, <code>equals</code> et <code>hashCode</code> sur vos objets de choix.</li>
+                                <li>Passez toujours la <strong>liste source complète</strong> à <code>filterService.filter(...)</code>.</li>
+                                <li>Réinitialisez les services <code>transient</code> s'ils sont <code>null</code> dans un bean <code>@ViewScoped</code>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer-inner">
+                <span>filter-component-lib v1.0.0 — Par <a href="https://github.com/King-Ephraim" target="_blank" rel="noopener noreferrer">King-Ephraim</a></span>
+                <div class="footer-links">
+                    <a href="https://github.com/King-Ephraim/filter-component-lib" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://jitpack.io/#King-Ephraim/filter-component-lib" target="_blank" rel="noopener noreferrer">JitPack</a>
+                    <a href="https://github.com/King-Ephraim/filter-component-lib/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+                </div>
+            </div>
+        </footer>
+
+        <script src="app.js"></script>
+    </body>
+</html>

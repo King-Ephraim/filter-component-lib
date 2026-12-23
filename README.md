@@ -80,6 +80,9 @@ this.champsDisponibles = champs.getFields();
 | `.radio(...)` | `(name, displayName, List<T> values, itemLabel, itemValue)` · `(..., defaultOp)` · `(..., defaultOp, T defaultValue)` · `(..., defaultOp, T defaultValue, Operation... ops)` |
 | `.multiSelect(...)` | `(name, displayName, List<T> values, itemLabel, itemValue)` · `(..., defaultOp)` · `(..., defaultOp, List<T> defaultValue)` · `(..., defaultOp, List<T> defaultValue, Operation... ops)` |
 
+> **Note :** `dropDown` et `radio` prennent une valeur par défaut simple (`T`), tandis que `checkBox` et `multiSelect` attendent une liste (`List<T>`). Le paramètre `Operation... ops` restreint la liste des opérateurs proposés à `defaultOp` suivi des opérateurs passés (validés et dédupliqués automatiquement).
+
+
 
 #### Opérateurs disponibles (`com.artemis.filter.Operateurs`)
 

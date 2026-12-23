@@ -4,6 +4,8 @@
 
 Composant de filtrage dynamique réutilisable pour **Jakarta Faces (Jakarta EE 10+ / Java 17+)**.
 
+**Démo interactive & documentation :** [https://king-ephraim.github.io/filter-component-lib/](https://king-ephraim.github.io/filter-component-lib/)
+
 <img width="1326" height="740" alt="image" src="https://github.com/user-attachments/assets/7ec1c7c8-dd3e-429b-b8a3-35988ffc7702" />
 
 

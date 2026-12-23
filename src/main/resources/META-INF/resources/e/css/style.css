@@ -1,0 +1,339 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Aug 7, 2026, 9:20:30 AM
+    Author     : e-frame
+*/
+
+/* Composant générique de filtrage - styles autonomes  */
+
+.e-filter,
+.e-filter *,
+.e-filter *::before,
+.e-filter *::after {
+    box-sizing: border-box;
+}
+
+.e-filter {
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: #374151;
+}
+
+.e-filter-card {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.e-filter-body {
+    padding: 1.5rem;
+}
+
+.e-filter-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    margin: 0 0 1rem 0;
+}
+
+.e-filter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.e-filter-row {
+    display: grid;
+    grid-template-columns: 180px minmax(200px, 350px) 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.75rem;
+}
+
+.e-filter-field {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.e-filter-empty {
+    font-size: 0.875rem;
+    font-style: italic;
+    color: #9ca3af;
+    padding: 0 0.75rem;
+    margin: 0;
+}
+
+/* Champs de saisie et listes déroulantes (exclut checkbox, radio et boutons) */
+.e-filter select,
+.e-filter input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]) {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: #1f2937;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 0.25rem;
+}
+
+.e-filter input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):focus,
+.e-filter select:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: #d1d5db;
+}
+
+/* Champ invalide */
+.e-filter input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):invalid:not(:placeholder-shown),
+.e-filter select:invalid {
+    border: 2px solid #ef4444;
+}
+
+/* Champ valide */
+.e-filter input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):valid,
+.e-filter select:valid {
+    border: 1px solid #d1d5db;
+}
+
+/* Bouton de suppression d'une ligne */
+.e-filter-btn-delete {
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    border-radius: 9999px;
+    background-color: #fca5a5;
+    color: #ffffff;
+    font-size: 0.875rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+}
+
+.e-filter-btn-delete:hover {
+    background-color: #f87171;
+}
+
+/* Ligne "+ Ajouter un filtre" */
+.e-filter-add {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 8vw, 10rem);
+    margin-top: 1.25rem;
+}
+
+.e-filter-add-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    white-space: nowrap;
+}
+
+.e-filter-add select {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Pied du composant et bouton Appliquer */
+.e-filter-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+}
+
+.e-filter-btn-apply {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: background-color 0.15s ease;
+}
+
+.e-filter-btn-apply:hover {
+    background-color: #1d4ed8;
+}
+
+/* Deux champs côte à côte (opérateur "entre" : date, number) */
+.e-filter-range {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.e-filter-range > input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Cases à cocher et boutons radio (h:selectManyCheckbox / h:selectOneRadio) */
+.e-filter-choice {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.e-filter-choice td {
+    padding: 0.25rem 0.75rem 0.25rem 0;
+    vertical-align: middle;
+}
+
+.e-filter-choice input[type="checkbox"],
+.e-filter-choice input[type="radio"] {
+    margin: 0 0.35rem 0 0;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.e-filter-choice label {
+    color: #374151;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* Multi-select personnalisé */
+.e-filter .multi-select-container {
+    position: relative;
+    width: 100%;
+}
+
+.e-filter .multi-select-hidden {
+    display: none !important;
+}
+
+.e-filter .multi-select-display {
+    min-height: 38px;
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #ffffff;
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.e-filter .multi-select-display:hover {
+    border-color: #9ca3af;
+}
+
+.e-filter .multi-select-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    flex: 1;
+}
+
+.e-filter .multi-select-placeholder {
+    color: #9ca3af;
+    font-size: 13px;
+    line-height: 28px;
+}
+
+.e-filter .multi-select-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 3px;
+    padding: 3px 7px;
+    font-size: 12px;
+    color: #374151;
+}
+
+.e-filter .multi-select-tag-remove {
+    cursor: pointer;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.e-filter .multi-select-tag-remove:hover {
+    color: #ef4444;
+}
+
+.e-filter .multi-select-arrow {
+    font-size: 11px;
+    color: #6b7280;
+    margin-left: 8px;
+}
+
+.e-filter .multi-select-dropdown {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 2px);
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 3px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.e-filter .multi-select-dropdown.open {
+    display: block;
+}
+
+.e-filter .multi-select-option {
+    padding: 8px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.e-filter .multi-select-option:hover,
+.e-filter .multi-select-option.selected {
+    background: #f3f4f6;
+}
+
+.e-filter .multi-select-check {
+    width: 16px;
+    color: transparent;
+}
+
+.e-filter .multi-select-option.selected .multi-select-check {
+    color: #374151;
+}
+
+
+/* Adaptation mobile / écran étroit */
+@media (max-width: 768px) {
+    .e-filter-row {
+        grid-template-columns: 1fr;
+    }
+
+    .e-filter-add {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+
+    .e-filter-range {
+        flex-direction: column;
+    }
+}

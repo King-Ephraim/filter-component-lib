@@ -1,0 +1,35 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <h:panelGroup rendered="#{line.operation.value == 1}">
+        <h:inputText value="#{line.value1}"
+                     pt:type="number"
+                     pt:required="true"
+                     pt:step="any"
+                     pt:placeholder="Valeur">
+            <f:convertNumber/>
+        </h:inputText>
+    </h:panelGroup>
+
+    <h:panelGroup rendered="#{line.operation.value == 2}"
+                  layout="block"
+                  styleClass="e-filter-range">
+        <h:inputText value="#{line.value1}"
+                     pt:type="number"
+                     pt:required="true"
+                     pt:step="any"
+                     pt:placeholder="Min">
+            <f:convertNumber/>
+        </h:inputText>
+        <h:inputText value="#{line.value2}"
+                     pt:type="number"
+                     pt:required="true"
+                     pt:step="any"
+                     pt:placeholder="Max">
+            <f:convertNumber/>
+        </h:inputText>
+    </h:panelGroup>
+</ui:composition>

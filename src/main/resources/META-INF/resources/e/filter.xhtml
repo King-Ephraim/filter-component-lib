@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:component xmlns="http://www.w3.org/1999/xhtml"
+              xmlns:ui="jakarta.faces.facelets"
+              xmlns:cc="jakarta.faces.composite"
+              xmlns:h="jakarta.faces.html"
+              xmlns:f="jakarta.faces.core">
+
+    <cc:interface componentType="filterComponent">
+        <cc:attribute name="fields" type="java.util.List" required="true"/>
+        <cc:attribute name="value" type="java.util.List" required="true"/>
+        <cc:attribute name="action" method-signature="void action()" required="true"/>
+    </cc:interface>
+
+    <cc:implementation>
+        <h:outputStylesheet library="e" name="css/style.css"/>
+        <h:outputScript library="e" name="js/filter.js" target="body"/>
+
+        <div class="e-filter">
+            <div class="e-filter-card">
+                <div class="e-filter-body">
+                    <h3 class="e-filter-title">
+                        Filtre avancé
+                    </h3>
+
+                    <h:panelGroup id="filterList" layout="block">
+                        <div class="e-filter-list">
+                            <ui:repeat value="#{cc.attrs.value}"
+                                       var="line"
+                                       varStatus="status">
+
+                                <div class="e-filter-row">
+
+                                    <!-- Field -->
+                                    <h:panelGroup id="fieldColumn" layout="block">
+                                        <div class="e-filter-field">
+                                            <h:outputText value="#{line.filterableField.displayName}"/>
+                                        </div>
+                                    </h:panelGroup>
+
+                                    <!-- Operation -->
+                                    <h:panelGroup id="operationColumn" layout="block">
+                                        <h:panelGroup rendered="#{line.fieldType != 'ENUM'}">
+                                            <h:selectOneMenu value="#{line.operation}"
+                                                             converter="operationConverter">
+                                                <f:selectItem itemLabel="-- Operation --"
+                                                              itemValue="#{null}"/>
+                                                <f:selectItems value="#{line.filterableField.possibleOperations}"
+                                                               var="operation"
+                                                               itemValue="#{operation}"
+                                                               itemLabel="#{operation.displayName}"/>
+                                                <f:ajax execute="@this" render="valueColumn"/>
+                                            </h:selectOneMenu>
+                                        </h:panelGroup>
+
+                                        <h:panelGroup rendered="#{line.fieldType eq 'ENUM'}">
+                                            <h:selectOneMenu value="#{line.enumValue}"
+                                                             required="true">
+                                                <f:selectItem itemLabel="-- Select a value --"
+                                                              itemValue="#{null}"
+                                                              noSelectionOption="true"/>
+                                                <f:selectItems value="#{line.filterableField.possibleValues}"
+                                                               var="value"
+                                                               itemValue="#{value}"
+                                                               itemLabel="#{value}"/>
+                                            </h:selectOneMenu>
+                                        </h:panelGroup>
+                                    </h:panelGroup>
+
+                                    <!-- Value -->
+                                    <h:panelGroup id="valueColumn" layout="block">
+                                        <h:panelGroup rendered="#{line.fieldType == 'TEXT'}">
+                                            <ui:include src="/e/templates/text.xhtml">
+                                                <ui:param name="line" value="#{line}"/>
+                                            </ui:include>
+                                        </h:panelGroup>
+
+                                        <h:panelGroup rendered="#{line.fieldType == 'DATE'}">
+                                            <ui:include src="/e/templates/date.xhtml">
+                                                <ui:param name="line" value="#{line}"/>
+                                            </ui:include>
+                                        </h:panelGroup>
+
+                                        <h:panelGroup rendered="#{line.fieldType == 'NUMBER'}">
+                                            <ui:include src="/e/templates/number.xhtml">
+                                                <ui:param name="line" value="#{line}"/>
+                                            </ui:include>
+                                        </h:panelGroup>
+
+                                        <h:panelGroup rendered="#{line.fieldType == 'BOOLEAN'}">
+                                            <ui:include src="/e/templates/boolean.xhtml">
+                                                <ui:param name="line" value="#{line}"/>
+                                            </ui:include>
+                                        </h:panelGroup>
+
+                                        <h:panelGroup rendered="#{line.fieldType == 'DROP_DOWN'}">
+                                            <ui:include src="/e/templates/dropdown.xhtml">
+                                                <ui:param name="line" value="#{line}"/>
+                                            </ui:include>
+                                        </h:panelGroup>
+
+                                        <h:panelGroup rendered="#{line.fieldType == 'CHECK_BOX'}">
+                                            <ui:include src="/e/templates/checkbox.xhtml">
+                                                <ui:param name="line" value="#{line}"/>
+                                            </ui:include>
+                                        </h:panelGroup>
+
+                                        <h:panelGroup rendered="#{line.fieldType == 'RADIO'}">
+                                            <ui:include src="/e/templates/radio.xhtml">
+                                                <ui:param name="line" value="#{line}"/>
+                                            </ui:include>
+                                        </h:panelGroup>
+
+                                        <h:panelGroup rendered="#{line.fieldType == 'MULTI_SELECT'}">
+                                            <ui:include src="/e/templates/multiselect.xhtml">
+                                                <ui:param name="line" value="#{line}"/>
+                                            </ui:include>
+                                        </h:panelGroup>
+                                    </h:panelGroup>
+
+                                    <!-- Delete -->
+                                    <h:panelGroup id="deleteColumn" layout="block">
+                                        <h:commandButton value="✕"
+                                                         action="#{cc.deleteFilterRow(line, cc.attrs.value)}"
+                                                         styleClass="e-filter-btn-delete">
+                                            <f:ajax execute="@this" render="@form"/>
+                                        </h:commandButton>
+                                    </h:panelGroup>
+                                </div>
+                            </ui:repeat>
+
+                            <h:panelGroup rendered="#{empty cc.attrs.value}">
+                                <p class="e-filter-empty">
+                                    Aucun filtre ajouté.
+                                </p>
+                            </h:panelGroup>
+                        </div>
+                    </h:panelGroup>
+
+                    <!-- Add filter -->
+                    <h:panelGroup id="addFilterPanel" layout="block">
+                        <div class="e-filter-add">
+                            <span class="e-filter-add-label">
+                                + Ajouter un filtre
+                            </span>
+                            <h:selectOneMenu value="#{cc.selectedField}">
+                                <f:selectItem itemLabel="-- Choisir un champ --"
+                                              itemValue=""/>
+                                <f:selectItems value="#{cc.attrs.fields}"
+                                               var="field"
+                                               itemValue="#{field.name}"
+                                               itemLabel="#{field.displayName}"/>
+                                <f:ajax listener="#{cc.addFilterRow(cc.attrs.fields, cc.attrs.value)}"
+                                        execute="@this"
+                                        render="filterList addFilterPanel"/>
+                            </h:selectOneMenu>
+                        </div>
+                    </h:panelGroup>
+                </div>
+
+                <!-- Apply -->
+                <div class="e-filter-footer">
+                    <h:commandButton value="Appliquer"
+                                     action="#{cc.attrs.action}"
+                                     styleClass="e-filter-btn-apply"/>
+                </div>
+            </div>
+        </div>
+    </cc:implementation>
+
+</ui:component>

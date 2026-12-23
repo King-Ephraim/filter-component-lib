@@ -1,0 +1,47 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core">
+
+    <h:panelGroup id="multiSelectContainer"
+                  layout="block"
+                  styleClass="multi-select-container">
+
+        <!-- Valeur réellement gérée par JSF -->
+        <h:selectManyCheckbox id="selectedValues"
+                              value="#{line.selectedValues}"
+                              styleClass="multi-select-hidden">
+            <f:selectItems value="#{line.filterableField.possibleValues}"
+                           var="item"
+                           itemValue="#{item[line.filterableField.itemValue]}"
+                           itemLabel="#{item[line.filterableField.itemLabel]}"/>
+        </h:selectManyCheckbox>
+
+        <!-- Zone visible -->
+        <div class="multi-select-display"
+             onclick="toggleMultiSelect(this)">
+            <div class="multi-select-tags">
+                <span class="multi-select-placeholder">
+                    Veuillez sélectionner
+                </span>
+            </div>
+            <span class="multi-select-arrow">▼</span>
+        </div>
+
+        <!-- Liste déroulante -->
+        <div class="multi-select-dropdown">
+            <ui:repeat value="#{line.filterableField.possibleValues}"
+                       var="item">
+                <div class="multi-select-option"
+                     data-value="#{item[line.filterableField.itemValue]}"
+                     data-label="#{item[line.filterableField.itemLabel]}"
+                     onclick="selectMultiValue(this)">
+                    <span class="multi-select-check">✓</span>
+                    <span>
+                        #{item[line.filterableField.itemLabel]}
+                    </span>
+                </div>
+            </ui:repeat>
+        </div>
+    </h:panelGroup>
+</ui:composition>

@@ -1,0 +1,15 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core">
+
+    <h:selectManyCheckbox id="checkBoxField"
+                          value="#{line.selectedValues}"
+                          required="true"
+                          styleClass="e-filter-choice">
+        <f:selectItems value="#{line.filterableField.possibleValues}"
+                       var="item"
+                       itemValue="#{item[line.filterableField.itemValue]}"
+                       itemLabel="#{item[line.filterableField.itemLabel]}"/>
+    </h:selectManyCheckbox>
+</ui:composition>

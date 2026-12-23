@@ -1,0 +1,4 @@
+## YAML Template.
+---
+jdk:
+  - openjdk17

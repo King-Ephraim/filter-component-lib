@@ -4,6 +4,9 @@
 
 Composant de filtrage dynamique réutilisable pour **Jakarta Faces (Jakarta EE 10+ / Java 17+)**.
 
+<img width="1326" height="740" alt="image" src="https://github.com/user-attachments/assets/7ec1c7c8-dd3e-429b-b8a3-35988ffc7702" />
+
+
 Il fournit le tag composite **`<e:filter>`**, l'API fluide **`FilterableFields`**, le moteur de filtrage **`FilterService`** et ses ressources autonomes (CSS, JS, convertisseur `OperationConverter` et templates XHTML), sans dépendance Tailwind ni CDN.
 
 ---
